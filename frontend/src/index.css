@@ -1,0 +1,230 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 text-secondary-900 antialiased;
+    background-attachment: fixed;
+  }
+
+  * {
+    @apply border-secondary-200;
+  }
+}
+
+@layer components {
+  /* Enhanced Button Styles */
+  .btn {
+    @apply inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold rounded-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none transform hover:scale-[1.02] active:scale-[0.98];
+  }
+  
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-primary-600 to-primary-700 text-white hover:from-primary-700 hover:to-primary-800 focus:ring-primary-500 shadow-lg hover:shadow-xl;
+  }
+  
+  .btn-secondary {
+    @apply btn bg-gradient-to-r from-secondary-600 to-secondary-700 text-white hover:from-secondary-700 hover:to-secondary-800 focus:ring-secondary-500 shadow-lg hover:shadow-xl;
+  }
+  
+  .btn-outline {
+    @apply btn border-2 border-secondary-300 bg-white/80 backdrop-blur-sm text-secondary-700 hover:bg-secondary-50 hover:border-secondary-400 focus:ring-primary-500 shadow-soft hover:shadow-medium;
+  }
+  
+  .btn-danger {
+    @apply btn bg-gradient-to-r from-danger-600 to-danger-700 text-white hover:from-danger-700 hover:to-danger-800 focus:ring-danger-500 shadow-lg hover:shadow-xl;
+  }
+
+  .btn-success {
+    @apply btn bg-gradient-to-r from-success-600 to-success-700 text-white hover:from-success-700 hover:to-success-800 focus:ring-success-500 shadow-lg hover:shadow-xl;
+  }
+
+  .btn-warning {
+    @apply btn bg-gradient-to-r from-warning-600 to-warning-700 text-white hover:from-warning-700 hover:to-warning-800 focus:ring-warning-500 shadow-lg hover:shadow-xl;
+  }
+  
+  /* Enhanced Input Styles */
+  .input {
+    @apply block w-full px-4 py-3 border-2 border-secondary-200 rounded-xl text-sm placeholder-secondary-400 bg-white/80 backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-200 hover:border-secondary-300;
+  }
+  
+  .input-error {
+    @apply input border-danger-300 focus:ring-danger-500 focus:border-danger-500;
+  }
+  
+  /* Enhanced Card Styles */
+  .card {
+    @apply bg-white/80 backdrop-blur-sm rounded-2xl shadow-soft border border-secondary-200/50 hover:shadow-medium transition-all duration-300;
+  }
+
+  .card-elevated {
+    @apply bg-white/90 backdrop-blur-md rounded-2xl shadow-medium border border-secondary-200/50 hover:shadow-large transition-all duration-300;
+  }
+  
+  .card-header {
+    @apply px-6 py-5 border-b border-secondary-200/50 bg-gradient-to-r from-secondary-50/50 to-primary-50/30 rounded-t-2xl;
+  }
+  
+  .card-content {
+    @apply px-6 py-5;
+  }
+
+  /* Enhanced Table Styles */
+  .table {
+    @apply min-w-full divide-y divide-secondary-200;
+  }
+  
+  .table-header {
+    @apply bg-gradient-to-r from-secondary-50 to-primary-50;
+  }
+  
+  .table-header-cell {
+    @apply px-6 py-4 text-left text-xs font-semibold text-secondary-600 uppercase tracking-wider;
+  }
+  
+  .table-body {
+    @apply bg-white/80 backdrop-blur-sm divide-y divide-secondary-100;
+  }
+  
+  .table-cell {
+    @apply px-6 py-4 whitespace-nowrap text-sm text-secondary-900;
+  }
+
+  .table-row {
+    @apply hover:bg-primary-50/30 transition-colors duration-150;
+  }
+  
+  /* Enhanced Badge Styles */
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold shadow-sm;
+  }
+  
+  .badge-success {
+    @apply badge bg-gradient-to-r from-success-100 to-success-200 text-success-800 border border-success-300/50;
+  }
+  
+  .badge-warning {
+    @apply badge bg-gradient-to-r from-warning-100 to-warning-200 text-warning-800 border border-warning-300/50;
+  }
+  
+  .badge-danger {
+    @apply badge bg-gradient-to-r from-danger-100 to-danger-200 text-danger-800 border border-danger-300/50;
+  }
+  
+  .badge-primary {
+    @apply badge bg-gradient-to-r from-primary-100 to-primary-200 text-primary-800 border border-primary-300/50;
+  }
+  
+  .badge-secondary {
+    @apply badge bg-gradient-to-r from-secondary-100 to-secondary-200 text-secondary-800 border border-secondary-300/50;
+  }
+
+  /* Status Indicators */
+  .status-active {
+    @apply badge-success;
+  }
+
+  .status-inactive {
+    @apply badge-secondary;
+  }
+
+  .status-pending {
+    @apply badge-warning;
+  }
+
+  .status-expired {
+    @apply badge-danger;
+  }
+
+  .status-approved {
+    @apply badge-primary;
+  }
+
+  /* Navigation Styles */
+  .nav-link {
+    @apply flex items-center px-4 py-3 text-sm font-medium rounded-xl transition-all duration-200 hover:scale-[1.02];
+  }
+
+  .nav-link-active {
+    @apply nav-link bg-gradient-to-r from-primary-100 to-primary-200 text-primary-800 shadow-soft border-l-4 border-primary-600;
+  }
+
+  .nav-link-inactive {
+    @apply nav-link text-secondary-600 hover:bg-secondary-50 hover:text-secondary-900;
+  }
+
+  /* Form Styles */
+  .form-group {
+    @apply space-y-2;
+  }
+
+  .form-label {
+    @apply block text-sm font-semibold text-secondary-700;
+  }
+
+  .form-error {
+    @apply text-sm text-danger-600 font-medium;
+  }
+
+  /* Animation Classes - These are now defined in tailwind.config.js */
+
+  /* Glass Effect */
+  .glass {
+    @apply bg-white/20 backdrop-blur-md border border-white/30;
+  }
+
+  .glass-card {
+    @apply bg-white/10 backdrop-blur-lg border border-white/20 shadow-large;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-secondary-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-secondary-400 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-secondary-500;
+}
+
+/* Loading spinner */
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Smooth transitions for all interactive elements */
+* {
+  @apply transition-colors duration-200;
+}
+
+/* Line clamp utility */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
